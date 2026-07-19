@@ -1,0 +1,73 @@
+spring:
+  # ─── Database (AWS RDS) ──────────────────────────────────────────────────────
+  datasource:
+    # RDS Endpoint use kiya hai
+    url: jdbc:mysql://pg-database-management-system-db.cxgqaiu44jj3.ap-south-1.rds.amazonaws.com:3306/pg_db?useSSL=true&trustServerCertificate=true&serverTimezone=Asia/Kolkata
+    username: admin
+    password: Habita123#
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: PGHikariPool-Prod
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      connection-timeout: 20000
+      max-lifetime: 1200000
+
+  # ─── JPA / Hibernate (Production Optimized) ───────────────────────────────
+  jpa:
+    hibernate:
+      # Prod mein 'update' ya 'none' rakhein (validate is safest for prod)
+      ddl-auto: update
+    # Prod mein SQL console par print nahi karna chahiye (Performance impact)
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        jdbc:
+          batch_size: 50
+          fetch_size: 100
+        order_inserts: true
+        order_updates: true
+
+  # ─── Jackson ────────────────────────────────────────────────────────────────
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+  # ─── Mail (Gmail SMTP) ──────────────────────────────────────────────────────
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: habitapvtltd@gmail.com
+    password: dzbq noxl mubk qwqf
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+# ─── Server ─────────────────────────────────────────────────────────────────
+server:
+  port: 8080
+  address: 0.0.0.0
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/plain
+    min-response-size: 1024
+
+# ─── JWT (Security Update) ──────────────────────────────────────────────────
+jwt:
+  # Prod ke liye secret hamesha long aur unique hona chahiye
+  secret: HabitaPvtLtd_Secure_Prod_Secret_Key_2026_Minimum_256_Bits
+  expiration: 604800000
+
+# ─── Logging (Optimized for Prod) ───────────────────────────────────────────
+logging:
+  level:
+    root: INFO
+    com.pgmanagement: INFO
